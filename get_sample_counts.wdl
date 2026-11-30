@@ -1,4 +1,4 @@
-version 1.0 
+version 1.1 
 
 workflow get_sample_counts {
     input {
@@ -141,7 +141,7 @@ task parse_file_covars {
             this_nobs <- attr(this_rds_file, "nobs")
 
             x <- this_colsum
-            x_f <- x[!grepl("PGS|PC", names(x))]
+            x_f <- x[!grepl("PGS", names(x))]
             x_f <- x_f[!grepl("NAMED_ALLELE_DOSAGE_SUM", names(x_f))]
 
             avg_covars <- x_f/this_nobs
