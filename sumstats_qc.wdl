@@ -5,34 +5,30 @@ workflow sumstats_qc {
         Array[String] sumstats_id
         Array[String] analysis
         Array[String] cluster
-        Array[string] cohort
+        Array[String] cohort
         Array[File] sumstats_files
     }
 
-    scatter(zip(sumstats_id, analysis, cluster, cohort, sumstats_files) as (sumstats_id, sumstats_file)) {
-        call extract_sumstat_info {
+    scatter(i in range(length(sumstats_id))) {
+        call extract_sumstats_info {
             input:
-                sumstats_id = sumstats_id,
-                analysis = analysis,
-                cluster = cluster,
-                cohort = cohort,
-                sumstats_file = sumstats_file
+                sumstats_id = sumstats_id[i],
+                analysis = analysis[i],
+                cluster = cluster[i],
+                cohort = cohort[i],
+                sumstats_file = sumstats_files[i]
         }
     }
 
     call combine_included_variables {
         input:
-            included_variables_files = extract_sumstat_info.included_variables
+            included_variables_files = extract_sumstats_info.included_variables_file
     }
 
     output {
-        File combined_included_variables = combine_included_variables.included_variables_file
-        #File combined_sumstats = combine.sumstats
-        #File combine_log = combine.log
-        #Int nobs = combine.nobs
+        File included_variables_file = combine_included_variables.combined_included_variables_file
     }
 }
-
 
 task extract_sumstats_info {
     input {
@@ -54,14 +50,12 @@ task extract_sumstats_info {
             cohort="~{cohort}",
             variables=colnames(sumstats[["xx"]])
         )
-        write_tsv(included_variables, "included_variables.tsv")
-
-        
+        write_tsv(included_variables, "included_variables.tsv")        
     RSCRIPT
     >>>
 
     output {
-        File included_variables = "included_variables.tsv"
+        File included_variables_file = "included_variables.tsv"
     }
 
     runtime {
@@ -87,7 +81,7 @@ task combine_included_variables {
     >>>
 
     output {
-        File included_variables_file = "included_variables.tsv"
+        File combined_included_variables_file = "included_variables.tsv"
     }
 
     runtime {
