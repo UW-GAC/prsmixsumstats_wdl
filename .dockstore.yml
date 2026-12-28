@@ -11,4 +11,7 @@ workflows:
    - name: ensemble_effect
      subclass: WDL
      primaryDescriptorPath: /ensemble_effect.wdl
+   - name: sumstats_qc
+     subclass: WDL
+     primaryDescriptorPath: /sumstats_qc.wdl
      
