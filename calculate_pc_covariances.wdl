@@ -101,11 +101,8 @@ task get_covariance_matrix {
 
         for (i in seq_along(sumstats_files)) {
             print(glue("Processing file {i}: {sumstats_files[i]}"))
-            # Copy the file
-            local_file = "sumstats_{i}.rds" %>% glue()
-            suppressWarnings(gsutil_cp(sumstats_files[i], local_file))
             # Read in the file
-            sumstats = readRDS(local_file)
+            sumstats = readRDS(sumstats_files[i])
             # Calculate the number of observations
             nobs_list[[i]] = attr(sumstats, "nobs")
             # Extract the xx covariance matrix for the PCs
