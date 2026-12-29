@@ -47,9 +47,9 @@ task find_sumstats_files {
         library(tidyverse)
 
         sumstats = avtable(
-            workspace_namespace = "~{workspace_namespace}",
-            workspace_name = "~{workspace_name}",
-            table_name = "sumstats_~{analysis_type}"
+            "sumstats_~{analysis_type}",
+            namespace = "~{workspace_namespace}",
+            name = "~{workspace_name}"
         ) %>%
             filter(analysis == "~{analysis}", cluster == "~{cluster}")
         print(sumstats)
