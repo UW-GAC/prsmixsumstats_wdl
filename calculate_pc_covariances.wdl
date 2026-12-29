@@ -88,10 +88,10 @@ task get_covariance_matrix {
         library(tidyverse)
         library(glue)
 
-        sumstats_files = c(~{sep=' ' sumstats_files}) %>% str_split(" ") %>% unlist()
+        sumstats_files = c("~{sep=' ' sumstats_files}") %>% str_split(" ") %>% unlist()
         print(sumstats_files)
 
-        variables = c(~{sep=' ' variables}) %>% str_split(" ") %>% unlist()
+        variables = c("~{sep=' ' variables}") %>% str_split(" ") %>% unlist()
         print(variables)
 
         # Set up variables to hold loop items
