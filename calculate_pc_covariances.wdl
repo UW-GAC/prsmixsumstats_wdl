@@ -127,18 +127,23 @@ task get_covariance_matrix {
 
         # Overall colsum
         colsum_total = colsums_list %>% bind_rows() %>% colSums()
-        print("colsum_total:")
-        print(colsum_total)
+        mean_total = colsum_total / n_total
+        print(glue("Overall means:"))
+        print(mean_total)
 
         # Calculate adjustments for difference from the mean
-        print("Calculating adjustments for difference from the mean...")
-        adj_list = list()
+        print("Calculating contirubtion of crossproducts and mean adjustments...")
+        # Create matrices of hte correct shape/names but filled with zeroes
+        xx_total = colsums_list[[1]] * 0
+        adj_total = xx_total * 0
         for (i in seq_along(colsums_list)) {
-            this_mu = colsums_list[[i]] - (nobs_list[i] / n_total) * colsum_total
-            # Outer product
-            adj_list[[i]] = this_mu %*% t(this_mu)
+            xx_total = xx_total + xx_list[[i]]
+            this_mean = colsums_list[[i]] / nobs_list[i]
+            mean_diff = this_mean - mean_total
+            adj_total = adj_total + (mean_diff %*% t(mean_diff)) * attr(sumstats, "nobs")
         }
-        adj_total = adj_list %>% reduce(`+`)
+        print("First 5x5 of crossproduct matrix:")
+        print(xx_total[1:5, 1:5])
         print("First 5x5 of adjustment matrix:")
         print(adj_total[1:5, 1:5])
 
