@@ -27,7 +27,7 @@ workflow calculate_pc_covariances {
 
     output {
         File pc_covariances_file = get_covariance_matrix.covariance_matrix_file
-        #Array[File] sumstats_files = find_sumstats_files.sumstats_files
+        File pc_means_file = get_covariance_matrix.means_file
     }
 }
 
@@ -148,11 +148,13 @@ task get_covariance_matrix {
         print(pc_covariances[1:5, 1:5])
         
         save(pc_covariances, file = "~{out_file_prefix}_pc_covariances.rds")
+        save(pmean_total, file = "~{out_file_prefix}_pc_means.rds")
         RSCRIPT       
     >>>
 
     output {
         File covariance_matrix_file = "~{out_file_prefix}_pc_covariances.rds"
+        File means_file = "~{out_file_prefix}_pc_means.rds"
     }
 
     runtime {
