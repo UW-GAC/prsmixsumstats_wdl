@@ -132,7 +132,7 @@ task get_covariance_matrix {
         adj_total = xx_total * 0
         for (i in seq_along(colsums_list)) {
             xx_total = xx_total + xx_list[[i]]
-            this_mean = colsums_list[[i]] / nobs_list[i]
+            this_mean = colsums_list[[i]] / nobs_list[[i]]
             mean_diff = this_mean - mean_total
             adj_total = adj_total + (mean_diff %*% t(mean_diff)) * attr(sumstats, "nobs")
         }
