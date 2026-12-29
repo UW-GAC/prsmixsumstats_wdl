@@ -54,7 +54,7 @@ task find_sumstats_files {
             filter(analysis == "~{analysis}", cluster == "~{cluster}")
         print(sumstats)
 
-        writeLines(sumstats[["sumstats_file"]], "sumstats_files.txt")
+        writeLines(sumstats[["sumstat_file"]], "sumstats_files.txt")
 
 
         RSCRIPT
