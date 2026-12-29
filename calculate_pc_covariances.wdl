@@ -119,12 +119,6 @@ task get_covariance_matrix {
         n_total = nobs_list %>% unlist() %>% sum()
         print(glue("Total number of samples: {n_total}"))
 
-        # Calculate total crossproduct
-        print("Calculating total crossproduct...")
-        xx_total = xx_list  %>% reduce(`+`)
-        print("First 5x5 of total crossproduct:")
-        print(xx_total[1:5, 1:5])
-
         # Overall colsum
         colsum_total = colsums_list %>% bind_rows() %>% colSums()
         mean_total = colsum_total / n_total
