@@ -134,7 +134,7 @@ task get_covariance_matrix {
             xx_total = xx_total + xx_list[[i]]
             this_mean = colsums_list[[i]] / nobs_list[[i]]
             mean_diff = this_mean - mean_total
-            adj_total = adj_total + (mean_diff %*% t(mean_diff)) * attr(sumstats, "nobs")
+            adj_total = adj_total + (mean_diff %*% t(mean_diff)) * nobs_list[[i]]
         }
         print("First 5x5 of crossproduct matrix:")
         print(xx_total[1:5, 1:5])
