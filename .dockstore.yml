@@ -11,4 +11,9 @@ workflows:
    - name: ensemble_effect
      subclass: WDL
      primaryDescriptorPath: /ensemble_effect.wdl
-     
+   - name: export_best_weights
+     subclass: WDL
+     primaryDescriptorPath: /export_best_weights.wdl
+   - name: calculate_pc_covariances
+     subclass: WDL
+     primaryDescriptorPath: /calculate_pc_covariances.wdl
