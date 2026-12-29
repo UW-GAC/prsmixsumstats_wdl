@@ -44,6 +44,7 @@ task find_sumstats_files {
     command <<<
         R << RSCRIPT
         library(AnVIL)
+        BiocManager::install("AnVILGCP")
         library(AnVILGCP)
         library(tidyverse)
 
