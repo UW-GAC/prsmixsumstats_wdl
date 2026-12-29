@@ -148,7 +148,7 @@ task get_covariance_matrix {
         print(pc_covariances[1:5, 1:5])
         
         save(pc_covariances, file = "~{out_file_prefix}_pc_covariances.rds")
-        save(pmean_total, file = "~{out_file_prefix}_pc_means.rds")
+        save(mean_total, file = "~{out_file_prefix}_pc_means.rds")
         RSCRIPT       
     >>>
 
